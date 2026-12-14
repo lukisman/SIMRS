@@ -100,7 +100,15 @@ INSERT INTO `pasien` (`idPasien`, `namaPsn`, `tglLahir`, `jenisKelamin`, `alamat
 ('PSN02', 'Siti Nurhaliza', '2001-11-22', 'Perempuan', 'Jl. Buah Batu No. 45, Bandung', '081223344552, 085623344552', 'A'),
 ('PSN03', 'Bambang Pamungkas', '1985-03-09', 'Laki-laki', 'Jl. Dago Atas No. 88, Bandung', '081223344553', 'B'),
 ('PSN04', 'Rani Anggraini', '2016-08-17', 'Perempuan', 'Jl. Cihampelas No. 21, Bandung', '081223344554', 'AB'),
-('PSN05', 'Dedi Mulyadi', '1979-12-01', 'Laki-laki', 'Jl. Pasteur No. 7, Bandung', '081223344555', 'O');
+('PSN05', 'Dedi Mulyadi', '1979-12-01', 'Laki-laki', 'Jl. Pasteur No. 7, Bandung', '081223344555', 'O'),
+('PSN06', 'Rizky Hidayat', '1995-02-18', 'Laki-laki', 'Jl. Setiabudi No. 34, Bandung', '081223344556', 'A'),
+('PSN07', 'Nabila Putri', '2003-07-25', 'Perempuan', 'Jl. Surapati No. 19, Bandung', '081223344557', 'B'),
+('PSN08', 'Fajar Nugroho', '1991-10-03', 'Laki-laki', 'Jl. Antapani No. 56, Bandung', '081223344558', 'O'),
+('PSN09', 'Ayu Wulandari', '1999-04-12', 'Perempuan', 'Jl. Arcamanik No. 11, Bandung', '081223344559', 'AB'),
+('PSN10', 'Hendra Gunawan', '1982-06-29', 'Laki-laki', 'Jl. Kopo No. 102, Bandung', '081223344560', 'A'),
+('PSN11', 'Mega Sari', '2000-09-14', 'Perempuan', 'Jl. Cibaduyut No. 77, Bandung', '081223344561', 'B'),
+('PSN12', 'Yusuf Maulana', '1988-01-21', 'Laki-laki', 'Jl. Dipatiukur No. 40, Bandung', '081223344562', 'O'),
+('PSN13', 'Intan Permata', '2004-12-05', 'Perempuan', 'Jl. Tubagus Ismail No. 15, Bandung', '081223344563', 'AB');
 
 -- 5. Tabel pendaftaran (dipakai untuk halaman pendaftaran umum tanpa login)
 CREATE TABLE `pendaftaran` (
@@ -253,16 +261,17 @@ CREATE TABLE `pembayaran` (
   `tglBayar` DATE NOT NULL,
   `metode` ENUM('Tunai','Transfer Bank','QRIS','BPJS') NOT NULL,
   `total` DECIMAL(12,2) NOT NULL,
+  `status` ENUM('Belum Lunas','Menunggu Verifikasi','Lunas') NOT NULL DEFAULT 'Belum Lunas',
   PRIMARY KEY (`idBayar`),
   KEY `fk_pembayaran_pasien` (`idPasien`),
   CONSTRAINT `fk_pembayaran_pasien` FOREIGN KEY (`idPasien`) REFERENCES `pasien` (`idPasien`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `pembayaran` (`idBayar`, `idPasien`, `tglBayar`, `metode`, `total`) VALUES
-('BYR01', 'PSN01', '2026-12-08', 'QRIS', 150000.00),
-('BYR02', 'PSN02', '2026-12-08', 'Transfer Bank', 212500.00),
-('BYR03', 'PSN03', '2026-12-10', 'BPJS', 1250000.00),
-('BYR04', 'PSN04', '2026-12-09', 'Tunai', 172000.00),
-('BYR05', 'PSN05', '2026-12-10', 'QRIS', 260000.00);
+INSERT INTO `pembayaran` (`idBayar`, `idPasien`, `tglBayar`, `metode`, `total`, `status`) VALUES
+('BYR01', 'PSN01', '2026-12-08', 'QRIS', 150000.00, 'Lunas'),
+('BYR02', 'PSN02', '2026-12-08', 'Transfer Bank', 212500.00, 'Lunas'),
+('BYR03', 'PSN03', '2026-12-10', 'BPJS', 1250000.00, 'Lunas'),
+('BYR04', 'PSN04', '2026-12-09', 'Tunai', 172000.00, 'Menunggu Verifikasi'),
+('BYR05', 'PSN05', '2026-12-10', 'QRIS', 260000.00, 'Belum Lunas');
 
 COMMIT;
